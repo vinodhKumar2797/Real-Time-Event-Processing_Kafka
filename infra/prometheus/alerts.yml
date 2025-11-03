@@ -1,0 +1,40 @@
+groups:
+  - name: kafka_alerts
+    interval: 30s
+    rules:
+      - alert: HighConsumerLag
+        expr: kafka_consumer_lag_sum > 100000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High consumer lag detected"
+          description: "Consumer lag is {{ $value }} messages"
+
+      - alert: DLQSpike
+        expr: rate(consumer_dlq_count_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "DLQ spike detected"
+          description: "{{ $value }} messages/sec going to DLQ"
+
+      - alert: HighPublishFailure
+        expr: rate(kafka_order_publish_failure_total[5m]) > 1
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High publish failure rate"
+          description: "{{ $value }} failures/sec in order publishing"
+
+      - alert: ServiceDown
+        expr: up{job=~"producer-service|streams-processor|consumer-service"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service down"
+          description: "{{ $labels.job }} is down"
+

@@ -1,0 +1,41 @@
+replicaCount: 3
+
+broker:
+  replicas: 3
+  persistence:
+    enabled: true
+    size: 50Gi
+
+zookeeper:
+  replicas: 1
+  persistence:
+    enabled: true
+    size: 10Gi
+
+schemaRegistry:
+  enabled: true
+  replicas: 3
+
+kafkaConnect:
+  enabled: true
+  replicas: 2
+
+resources:
+  limits:
+    cpu: 2000m
+    memory: 4Gi
+  requests:
+    cpu: 1000m
+    memory: 2Gi
+
+image:
+  repository: confluentinc/cp-kafka
+  tag: "7.5.0"
+
+networkPolicy:
+  enabled: false
+
+service:
+  type: ClusterIP
+  port: 9092
+

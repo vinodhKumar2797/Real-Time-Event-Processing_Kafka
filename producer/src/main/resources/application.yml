@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: producer-service
+  
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      acks: all
+      retries: 3
+      enable-idempotence: true
+      max-in-flight-requests-per-connection: 5
+      compression-type: snappy
+      batch-size: 32768
+      linger-ms: 10
+    properties:
+      schema.registry.url: http://localhost:8081
+      security.protocol: PLAINTEXT
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecommerce
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.kafka.event.producer: DEBUG
+    org.apache.kafka: INFO
+
+resilience4j:
+  retry:
+    configs:
+      default:
+        maxAttempts: 3
+        waitDuration: 1000
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+    instances:
+      kafkaPublish:
+        baseConfig: default
+
+kafka:
+  topics:
+    orders:
+      name: orders.v1
+      partitions: 6
+      replication-factor: 3
+    payments:
+      name: payments.v1
+      partitions: 6
+      replication-factor: 3
+

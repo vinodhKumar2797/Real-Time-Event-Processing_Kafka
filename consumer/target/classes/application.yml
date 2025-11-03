@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: consumer-service
+  
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+    consumer:
+      group-id: enrichment-consumer-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 500
+      fetch-min-bytes: 1024
+      fetch-max-wait: 500
+      properties:
+        schema.registry.url: http://localhost:8081
+        specific.avro.reader: true
+        security.protocol: PLAINTEXT
+    listener:
+      ack-mode: batch
+      concurrency: 3
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecommerce
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.kafka.event.consumer: DEBUG
+    org.apache.kafka: INFO
+
+kafka:
+  topics:
+    enriched:
+      name: orders_enriched.v1
+    dlq:
+      name: dead_letters.v1
+
+cache:
+  redis:
+    host: localhost
+    port: 6379
+    ttl: 3600  # 1 hour
+

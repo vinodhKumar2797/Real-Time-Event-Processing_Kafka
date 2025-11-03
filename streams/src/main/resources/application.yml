@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: streams-processor
+  
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+    properties:
+      schema.registry.url: http://localhost:8081
+      security.protocol: PLAINTEXT
+      application.id: streams-enrichment-service
+      default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+      default.value.serde: io.confluent.kafka.streams.serdes.avro.GenericAvroSerde
+      cache.max.bytes.buffering: 10485760
+      processing.guarantee: exactly_once_v2
+      replication.factor: 3
+      num.standby.replicas: 1
+      auto.offset.reset: earliest
+      state.dir: /tmp/kafka-streams-state
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.kafka.event.streams: DEBUG
+    org.apache.kafka.streams: INFO
+
+kafka:
+  streams:
+    topics:
+      orders:
+        name: orders.v1
+      payments:
+        name: payments.v1
+      enriched:
+        name: orders_enriched.v1
+    state-store:
+      name: enriched-orders-store
+      retention: 86400000  # 24 hours in ms
+

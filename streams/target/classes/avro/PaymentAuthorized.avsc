@@ -1,0 +1,35 @@
+{
+  "type": "record",
+  "name": "PaymentAuthorized",
+  "namespace": "com.kafka.event.schema",
+  "doc": "Event representing a payment authorization",
+  "fields": [
+    {
+      "name": "paymentId",
+      "type": "string",
+      "doc": "Unique identifier for the payment"
+    },
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Associated order identifier"
+    },
+    {
+      "name": "amount",
+      "type": "double",
+      "doc": "Payment amount"
+    },
+    {
+      "name": "transactionId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "External transaction identifier"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Event timestamp in milliseconds"
+    }
+  ]
+}
+

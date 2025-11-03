@@ -1,0 +1,7 @@
+apiVersion: v2
+name: kafka-cluster
+description: Kafka cluster with Schema Registry and Connect
+type: application
+version: 1.0.0
+appVersion: "7.5.0"
+

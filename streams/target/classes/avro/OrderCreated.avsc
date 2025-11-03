@@ -1,0 +1,29 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.kafka.event.schema",
+  "doc": "Event representing an order creation",
+  "fields": [
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Unique identifier for the order"
+    },
+    {
+      "name": "customerId",
+      "type": "string",
+      "doc": "Customer identifier"
+    },
+    {
+      "name": "totalAmount",
+      "type": "double",
+      "doc": "Total order amount"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Event timestamp in milliseconds"
+    }
+  ]
+}
+

@@ -1,0 +1,105 @@
+{
+  "dashboard": {
+    "title": "Kafka Event Processing - Overview",
+    "tags": ["kafka", "streaming"],
+    "timezone": "browser",
+    "schemaVersion": 16,
+    "version": 1,
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Message Throughput",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(kafka_server_brokertopicmetrics_messagesinpersec[5m])",
+            "legendFormat": "Messages/sec"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Consumer Lag",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "kafka_consumer_lag_sum",
+            "legendFormat": "Consumer Lag"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Event Publish Success/Failure",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(kafka_order_publish_success_total[5m])",
+            "legendFormat": "Order Success"
+          },
+          {
+            "expr": "rate(kafka_order_publish_failure_total[5m])",
+            "legendFormat": "Order Failure"
+          },
+          {
+            "expr": "rate(kafka_payment_publish_success_total[5m])",
+            "legendFormat": "Payment Success"
+          },
+          {
+            "expr": "rate(kafka_payment_publish_failure_total[5m])",
+            "legendFormat": "Payment Failure"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "Consumer Success/Failure",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(consumer_enriched_order_success_total[5m])",
+            "legendFormat": "Success"
+          },
+          {
+            "expr": "rate(consumer_enriched_order_failure_total[5m])",
+            "legendFormat": "Failure"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}
+      },
+      {
+        "id": 5,
+        "title": "DLQ Count",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "consumer_dlq_count_total",
+            "legendFormat": "Messages in DLQ"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 8, "x": 0, "y": 16}
+      },
+      {
+        "id": 6,
+        "title": "Service Latency P95",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(producer_order_create_seconds_bucket[5m]))",
+            "legendFormat": "Producer P95"
+          },
+          {
+            "expr": "histogram_quantile(0.95, rate(consumer_query_order_seconds_bucket[5m]))",
+            "legendFormat": "Consumer P95"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 16, "x": 8, "y": 16}
+      }
+    ]
+  }
+}
+

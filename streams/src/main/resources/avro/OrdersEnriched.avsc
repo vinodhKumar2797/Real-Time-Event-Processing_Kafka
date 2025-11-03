@@ -1,0 +1,40 @@
+{
+  "type": "record",
+  "name": "OrdersEnriched",
+  "namespace": "com.kafka.event.schema",
+  "doc": "Enriched order information combining order and payment data",
+  "fields": [
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Unique identifier for the order"
+    },
+    {
+      "name": "customerId",
+      "type": "string",
+      "doc": "Customer identifier"
+    },
+    {
+      "name": "totalAmount",
+      "type": "double",
+      "doc": "Total order amount"
+    },
+    {
+      "name": "paymentStatus",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Payment status"
+    },
+    {
+      "name": "orderStatus",
+      "type": "string",
+      "doc": "Order status"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Event timestamp in milliseconds"
+    }
+  ]
+}
+
